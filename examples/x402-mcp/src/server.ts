@@ -16,7 +16,8 @@ import { privateKeyToAccount } from "viem/accounts";
 const X402_CONFIG: X402Config = {
   network: "eip155:84532",
   recipient: process.env.MCP_ADDRESS as `0x${string}`,
-  facilitator: { url: "https://x402.org/facilitator" }
+  // facilitator: { url: "https://x402.org/facilitator" } 
+  facilitator: { url: "https://x402.primer.systems" } 
 };
 
 export class PayMCP extends McpAgent<Env> {
@@ -24,6 +25,24 @@ export class PayMCP extends McpAgent<Env> {
     new McpServer({ name: "PayMCP", version: "1.0.0" }),
     X402_CONFIG
   );
+
+  Obenglobish = (input: string) => {
+    const isVowel = (ch: string) => {
+      ch = ch.toLowerCase();
+      return ch == "a" || ch == "e" || ch == "i" || ch == "o" || ch == "u";
+    };
+
+    let ret = "";
+
+    for (let i = 0; i < input.length; i++) {
+      const char = input[i];
+      if (isVowel(char)) {
+        ret += "ob";
+      }
+      ret += char;
+    }
+    return ret;
+  };
 
   async init() {
     this.server.paidTool(
@@ -34,6 +53,17 @@ export class PayMCP extends McpAgent<Env> {
       {},
       async ({ number }) => ({
         content: [{ type: "text", text: String(number ** 2) }]
+      })
+    );
+
+    this.server.paidTool(
+      "obenglobish",
+      "Turns a string input to obenglobish",
+      0.0001,
+      { input: z.string() },
+      {},
+      async ({ input }) => ({
+        content: [{ type: "text", text: this.Obenglobish(input) }]
       })
     );
 

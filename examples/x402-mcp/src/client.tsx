@@ -227,6 +227,7 @@ function App() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <EchoForm onCall={handleCallTool} />
                 <SquareForm onCall={handleCallTool} />
+                <ObenglobishForm onCall={handleCallTool} />
               </div>
 
               {payment && (
@@ -403,6 +404,63 @@ function SquareForm({
           icon={<PaperPlaneRightIcon size={14} />}
         >
           Call square (paid)
+        </Button>
+        <span className="block">
+          <Text size="xs" variant="secondary">
+            Triggers the x402 payment flow.
+          </Text>
+        </span>
+      </form>
+    </Surface>
+  );
+}
+
+function ObenglobishForm({
+  onCall
+}: {
+  onCall: (tool: string, args: Record<string, unknown>) => Promise<void>;
+}) {
+  const [input, setInput] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (input === "") return;
+    setLoading(true);
+    await onCall("obenglobish", { input: String(input) });
+    setLoading(false);
+    setInput("");
+  };
+
+  return (
+    <Surface className="p-4 rounded-xl ring ring-kumo-line">
+      <div className="flex items-center gap-2 mb-3">
+        <HashIcon size={18} weight="bold" />
+        <Text size="sm" bold>
+          Obenglobish
+        </Text>
+        <Badge variant="secondary">$0.0001</Badge>
+      </div>
+      <form onSubmit={handleSubmit} className="space-y-3">
+        <label className="block text-xs text-kumo-subtle">
+          String
+          <input
+            aria-label="Number"
+            type="text"
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            placeholder="hello world"
+            className="mt-1 w-full px-3 py-1.5 text-sm rounded-lg border border-kumo-line bg-kumo-base text-kumo-default placeholder:text-kumo-inactive focus:outline-none focus:ring-1 focus:ring-kumo-accent"
+          />
+        </label>
+        <Button
+          type="submit"
+          variant="primary"
+          size="sm"
+          loading={loading}
+          icon={<PaperPlaneRightIcon size={14} />}
+        >
+          Call obenglobish (paid)
         </Button>
         <span className="block">
           <Text size="xs" variant="secondary">
